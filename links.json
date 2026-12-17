@@ -31,7 +31,7 @@
       "meta": "Launch"
     },
     {
-      "title": "Chess (offline + against bots)",
+      "title": "Chess (Stockfish + Gemini)",
       "href": "other/chess.html",
       "icon": "https://img.icons8.com/color/1200/chess-com.jpg",
       "meta": "Launch"
@@ -67,7 +67,13 @@
       "meta": "Launch"
     },
     {
-      "title": "GitHub \"client\" (unblocked)",
+      "title": "FNF Web Engine",
+      "href": "https://fnfwebengine.cjtg999.lol/",
+      "icon": "https://codehs.com/uploads/e5b2b8f2fc477df42cd42adfe2d861f2",
+      "meta": "Launch"
+    },
+    {
+      "title": "GitHub "client" (unblocked)",
       "href": "other/GithubExplorer.html",
       "icon": "https://codehs.com/uploads/3c66f6b229a0997520df1bdbb2b08f41",
       "meta": "Launch"
