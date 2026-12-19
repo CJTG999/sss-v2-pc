@@ -1,0 +1,54 @@
+{
+  "name": "sss-v2-desktop",
+  "version": "2.0.0",
+  "description": "Desktop Electron wrapper for the SSS v2 web collection",
+  "main": "electron/main.js",
+  "author": "CJTG999",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.4.0"
+  },
+  "build": {
+    "appId": "lol.cjtg999.sssv2",
+    "productName": "SSS v2",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "links.json",
+      "changelog.html",
+      "old.html",
+      "FGC/**/*",
+      "other/**/*",
+      "pc2web/**/*",
+      "supersecretsite-v2-changes.txt",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SSS-v2-Desktop-${version}-${arch}.${ext}"
+    }
+  }
+}
